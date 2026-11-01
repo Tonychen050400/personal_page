@@ -207,6 +207,7 @@
         /* --- Main Content --- */
         .main-content section {
             margin-bottom: 42px;
+            scroll-margin-top: 60px;
         }
 
         .main-content h2 {
@@ -218,6 +219,34 @@
             border-bottom: 2px solid #222;
             padding-bottom: 6px;
             margin-bottom: 20px;
+        }
+
+        /* Section heading with a link on the right (Publications -> Conference Map) */
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 2px solid #222;
+            margin-bottom: 20px;
+        }
+
+        .main-content .section-head h2 {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .section-link {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .section-link i {
+            margin-right: 6px;
         }
 
         .main-content p {
@@ -373,6 +402,7 @@
         .pub-links {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             display: flex;
+            flex-wrap: wrap;
             gap: 0;
         }
 
@@ -386,6 +416,7 @@
             letter-spacing: 0.5px;
             transition: all 0.2s;
             margin-right: -1px;
+            margin-bottom: -1px;
             text-decoration: none;
         }
 
@@ -450,11 +481,23 @@
         /* --- Responsive --- */
         @media (max-width: 720px) {
             .top-nav {
-                padding: 0 16px;
+                padding: 0 14px;
+            }
+
+            .top-nav .site-name {
+                font-size: 0.9rem;
+                letter-spacing: 0.5px;
+                white-space: nowrap;
             }
 
             .top-nav-links {
-                gap: 16px;
+                gap: 12px;
+            }
+
+            .top-nav-links a {
+                font-size: 0.75rem;
+                letter-spacing: 0.3px;
+                white-space: nowrap;
             }
 
             .page-wrapper {
@@ -563,7 +606,10 @@
 
             <!-- Publications -->
             <section id="publications">
-                <h2>Publications</h2>
+                <div class="section-head">
+                    <h2>Publications</h2>
+                    <a class="section-link" href="world.html"><i class="fas fa-earth-americas"></i>Conference Map</a>
+                </div>
 
                 <div class="publication">
                     <div class="pub-thumb">
